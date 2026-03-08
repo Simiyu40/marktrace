@@ -1,0 +1,58 @@
+import { ExpoConfig, ConfigContext } from 'expo/config'
+
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: 'MarkTrace',
+  slug: 'marktrace',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'light',
+  splash: {
+    image: './assets/splash.png',
+    resizeMode: 'contain',
+    backgroundColor: '#1B2A4A',
+  },
+  assetBundlePatterns: ['**/*'],
+  ios: {
+    supportsTablet: true,
+    bundleIdentifier: 'com.marktrace.app',
+    infoPlist: {
+      NSCameraUsageDescription: 'MarkTrace needs camera access to capture assignment photos and scan QR codes.',
+      NSLocationWhenInUseUsageDescription: 'MarkTrace needs your location to timestamp and geo-tag your evidence.',
+    },
+  },
+  android: {
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundColor: '#1B2A4A',
+    },
+    package: 'com.marktrace.app',
+    permissions: ['android.permission.CAMERA', 'android.permission.ACCESS_FINE_LOCATION'],
+  },
+  web: {
+    favicon: './assets/favicon.png',
+  },
+  plugins: [
+    'expo-router',
+    'expo-camera',
+    'expo-location',
+    [
+      'expo-barcode-scanner',
+      {
+        cameraPermission: 'MarkTrace needs camera access to scan QR codes.',
+      },
+    ],
+  ],
+  experiments: {
+    typedRoutes: true,
+  },
+  extra: {
+    router: {
+      origin: false,
+    },
+    eas: {
+      projectId: 'your-project-id',
+    },
+  },
+})
